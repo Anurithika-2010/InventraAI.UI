@@ -1,0 +1,133 @@
+.manager-notification-container{
+
+    padding:30px;
+
+}
+
+.manager-notification-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+
+}
+
+.manager-notification-header h2{
+
+    font-size:28px;
+    color:#111827;
+
+}
+
+.search-box{
+
+    width:300px;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+
+}
+
+.search-box:focus{
+
+    border-color:#2563eb;
+
+}
+
+.manager-notification-table{
+
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+
+}
+
+.manager-notification-table thead{
+
+    background:#2563eb;
+    color:white;
+
+}
+
+.manager-notification-table th{
+
+    padding:15px;
+    text-align:center;
+
+}
+
+.manager-notification-table td{
+
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.manager-notification-table tbody tr:hover{
+
+    background:#f9fafb;
+
+}
+
+.read{
+
+    color:green;
+    font-weight:bold;
+
+}
+
+.unread{
+
+    color:red;
+    font-weight:bold;
+
+}
+
+.read-btn{
+
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+
+}
+
+.read-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+@media(max-width:768px){
+
+.manager-notification-container{
+
+    padding:20px;
+
+}
+
+.manager-notification-table{
+
+    display:block;
+    overflow-x:auto;
+
+}
+
+.search-box{
+
+    width:100%;
+
+}
+
+}

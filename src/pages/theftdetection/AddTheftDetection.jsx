@@ -1,0 +1,220 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import Sidebar from "../../components/Sidebar";
+import Header from "../../components/Header";
+
+import API from "../../services/authService";
+import TheftDetectionAPI from "../../services/theftDetectionService";
+
+import "../../styles/TheftDetection.css";
+
+function AddTheftDetection() {
+
+    const navigate = useNavigate();
+
+    const [products, setProducts] = useState([]);
+    const [employees, setEmployees] = useState([]);
+
+    const [formData, setFormData] = useState({
+        productId: "",
+        physicalStock: "",
+        remarks: "",
+        employeeId: ""
+    });
+
+    useEffect(() => {
+
+        loadProducts();
+
+        loadEmployees();
+
+    }, []);
+
+    const loadProducts = async () => {
+
+        try {
+
+            const response = await API.get("/Product");
+
+            setProducts(response.data);
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    };
+
+    const loadEmployees = async () => {
+
+        try {
+
+            const response = await API.get("/Employee");
+
+            setEmployees(response.data);
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    };
+
+    const handleChange = (e) => {
+
+        setFormData({
+
+            ...formData,
+
+            [e.target.name]: e.target.value
+
+        });
+
+    };
+        const handleSubmit = async (e) => {
+
+        e.preventDefault();
+
+        try {
+
+            await TheftDetectionAPI.post("/", {
+
+                productId: parseInt(formData.productId),
+
+                physicalStock: parseInt(formData.physicalStock),
+
+                remarks: formData.remarks,
+
+                employeeId: formData.employeeId === ""
+                    ? null
+                    : parseInt(formData.employeeId)
+
+            });
+
+            alert("Theft Detection Added Successfully");
+
+            navigate("/theftdetection");
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+            alert(error.response?.data || "Failed to add record.");
+
+        }
+
+    };
+
+    return (
+
+        <div className="dashboard">
+
+            <Sidebar />
+
+            <div className="dashboard-content">
+
+                <Header />
+
+                <div className="theft-form-container">
+
+                    <h2>Add Theft Detection</h2>
+
+                    <form onSubmit={handleSubmit}>
+
+                        <label>Product</label>
+
+                        <select
+                            name="productId"
+                            value={formData.productId}
+                            onChange={handleChange}
+                            required
+                        >
+                            <option value="">Select Product</option>
+
+                            {
+                                products.map(product => (
+
+                                    <option
+                                        key={product.productId}
+                                        value={product.productId}
+                                    >
+                                        {product.productName}
+                                    </option>
+
+                                ))
+                            }
+
+                        </select>
+
+                        <label>Physical Stock</label>
+
+                        <input
+                            type="number"
+                            name="physicalStock"
+                            value={formData.physicalStock}
+                            onChange={handleChange}
+                            required
+                        />
+
+                        <label>Employee</label>
+
+                        <select
+                            name="employeeId"
+                            value={formData.employeeId}
+                            onChange={handleChange}
+                        >
+                            <option value="">Select Employee</option>
+
+                            {
+                                employees.map(emp => (
+
+                                    <option
+                                        key={emp.employeeId}
+                                        value={emp.employeeId}
+                                    >
+                                        {emp.employeeName}
+                                    </option>
+
+                                ))
+                            }
+
+                        </select>
+
+                        <label>Remarks</label>
+
+                        <textarea
+                            rows="4"
+                            name="remarks"
+                            value={formData.remarks}
+                            onChange={handleChange}
+                        />
+
+                        <button
+                            type="submit"
+                            className="save-btn"
+                        >
+                            Save
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    );
+
+}
+
+export default AddTheftDetection;

@@ -1,0 +1,71 @@
+.stockout-container{
+
+    padding:30px;
+
+}
+
+.stockout-container h2{
+
+    margin-bottom:25px;
+    color:#1f2937;
+
+}
+
+.stockout-form{
+
+    max-width:500px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+
+}
+
+.stockout-form label{
+
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:600;
+
+}
+
+.stockout-form input,
+.stockout-form select,
+.stockout-form textarea{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+
+}
+
+.stockout-form textarea{
+
+    resize:none;
+    height:100px;
+
+}
+
+.stockout-form button{
+
+    margin-top:25px;
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+
+}
+
+.stockout-form button:hover{
+
+    background:#1d4ed8;
+
+}

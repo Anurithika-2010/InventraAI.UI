@@ -1,0 +1,131 @@
+.manager-stockalert-container{
+
+    background:#ffffff;
+    padding:30px;
+    margin-top:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+.manager-stockalert-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+
+}
+
+.manager-stockalert-header h2{
+
+    font-size:32px;
+    font-weight:700;
+    color:#111827;
+
+}
+
+.search-box{
+
+    width:320px;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+
+}
+
+.search-box:focus{
+
+    border-color:#2563eb;
+
+}
+
+.manager-stockalert-table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.manager-stockalert-table thead{
+
+    background:#2563eb;
+    color:white;
+
+}
+
+.manager-stockalert-table th{
+
+    padding:15px;
+    text-align:center;
+    font-size:16px;
+
+}
+
+.manager-stockalert-table td{
+
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.manager-stockalert-table tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+.pending{
+
+    background:#fee2e2;
+    color:#dc2626;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+
+}
+
+.resolved{
+
+    background:#dcfce7;
+    color:#15803d;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+
+}
+
+@media(max-width:768px){
+
+.manager-stockalert-container{
+
+    padding:20px;
+
+}
+
+.manager-stockalert-header{
+
+    flex-direction:column;
+    align-items:flex-start;
+
+}
+
+.search-box{
+
+    width:100%;
+
+}
+
+.manager-stockalert-table{
+
+    display:block;
+    overflow-x:auto;
+
+}
+
+}

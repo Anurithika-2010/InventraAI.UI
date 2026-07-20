@@ -1,0 +1,26 @@
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:20px 30px;
+    border-radius:12px;
+    margin-bottom:30px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.header h2{
+    margin:0;
+}
+
+.header p{
+    margin-top:5px;
+    color:#64748b;
+}
+
+.header-profile{
+    display:flex;
+    gap:20px;
+    font-size:20px;
+    align-items:center;
+}
